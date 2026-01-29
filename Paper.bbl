@@ -1,0 +1,111 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{ZHR92}
+Z.~Chaochen, C.~Hoare, A.~P. Ravn, A calculus of durations, Information
+  Processing Letters 40~(5) (1992) 269--276.
+
+\bibitem{zccmh04}
+C.~Zhou, M.~R. Hansen, {Duration Calculus: A Formal Approach to Real-Time
+  Systems}, Springer-Verlag, 2004.
+
+\bibitem{lzmzcc94}
+L.~Zhiming, A.~Ravn, E.~Sorensen, Z.~Chaochen, {Towards a Calculus of Systems
+  Dependability}, Journal of High Integrity Systems 1~(1) (1994) 49--65.
+
+\bibitem{DBLP:journals/fac/HungC99}
+D.~V. Hung, Z.~Chaochen, Probabilistic duration calculus for continuous time,
+  Formal Asp. Comput. 11~(1) (1999) 21--44.
+
+\bibitem{DBLP:journals/lmcs/Guelev07}
+D.~P. Guelev, \href{http://dx.doi.org/10.2168/LMCS-3(3:3)2007}{Probabilistic
+  interval temporal logic and duration calculus with infinite intervals:
+  Complete proof systems}, Logical Methods in Computer Science 3~(3).
+
+
+\bibitem{DBLP:journals/entcs/GuelevH10}
+D.~P. Guelev, D.~V. Hung,
+  \href{http://dx.doi.org/10.1016/j.entcs.2010.06.004}{Reasoning about qos
+  contracts in the probabilistic duration calculus}, Electr. Notes Theor.
+  Comput. Sci. 238~(6) (2010) 41--62.
+
+\bibitem{DBLP:conf/ftrtft/Zhou94}
+C.~Zhou, \href{http://dx.doi.org/10.1007/3-540-58468-4\_161}{Linear duration
+  invariants}, in: Formal Techniques in Real-Time and Fault-Tolerant Systems,
+  Third International Symposium Organized Jointly with the Working Group
+  Provably Correct Systems - ProCoS, L{\"{u}}beck, Germany, September 19-23,
+  Proceedings, 1994, pp. 86--109.
+
+
+\bibitem{DBLP:conf/ictac/ZhangHL08}
+M.~Zhang, D.~V. Hung, Z.~Liu,
+  \href{http://dx.doi.org/10.1007/978-3-540-85762-4\_27}{Verification of linear
+  duration invariants by model checking {CTL} properties}, in: J.~S.
+  Fitzgerald, A.~E. Haxthausen, H.~Yenig{\"{u}}n (Eds.), Theoretical Aspects of
+  Computing - {ICTAC} 2008, 5th International Colloquium, Istanbul, Turkey,
+  September 1-3, 2008. Proceedings, Vol. 5160 of Lecture Notes in Computer
+  Science, Springer, 2008, pp. 395--409.
+
+
+\bibitem{DBLP:conf/ictac/ThaiH04}
+P.~H. Thai, D.~V. Hung,
+  \href{http://dx.doi.org/10.1007/978-3-540-31862-0\_22}{Verifying linear
+  duration constraints of timed automata}, in: Z.~Liu, K.~Araki (Eds.),
+  Theoretical Aspects of Computing - {ICTAC} 2004, First International
+  Colloquium, Guiyang, China, September 20-24, 2004, Revised Selected Papers,
+  Vol. 3407 of Lecture Notes in Computer Science, Springer, 2004, pp. 295--309.
+
+
+\bibitem{DBLP:journals/jcst/ZhaoH00}
+J.~Zhao, D.~V. Hung, \href{http://dx.doi.org/10.1007/BF02950405}{Checking timed
+  automata for linear duration properties}, J. Comput. Sci. Technol. 15~(5)
+  (2000) 423--429.
+
+\bibitem{DBLP:journals/entcs/ChangilH08}
+C.~Changil, D.~V. Hung, \href{http://dx.doi.org/10.1016/j.entcs.2008.03.088}{On
+  verification of linear occurrence properties of real-time systems}, Electr.
+  Notes Theor. Comput. Sci. 207 (2008) 107--120.
+
+
+\bibitem{kwia02}
+M.~Kwiatkowska, G.~Norman, R.~Segala, J.~Sproston, {Automatic verification of
+  real-time systems with discrete probability distributions}, Theoretical
+  Computer Science 282~(1) (2002) 101--150.
+
+\bibitem{marta13}
+M.~Kwiatkowska, D.~Parker, Automated verification and strategy synthesis for
+  probabilistic systems, in: D.~V. Hung, M.~Ogawa (Eds.), Automated Technology
+  for Verification and Analysis, 11th International Symposium, ATVA 2013, Vol.
+  8172 of LNCS, Springer, 2013, pp. 5--22.
+
+\bibitem{DBLP:conf/rtcsa/HungZ07}
+D.~V. Hung, M.~Zhang,
+  \href{http://doi.ieeecomputersociety.org/10.1109/RTCSA.2007.53}{On
+  verification of probabilistic timed automata against probabilistic duration
+  properties}, in: 13th {IEEE} International Conference on Embedded and
+  Real-Time Computing Systems and Applications {(RTCSA} 2007), 21-24 August
+  2007, Daegu, Korea, 2007, pp. 165--172.
+
+\bibitem{kwia98}
+C.~Baier, M.~Kwiatkowska, {Model Checking for a Probabilistic Branching Time
+  Logic with Fairness}, Distributed Computing 11~(3) (1998) 125--155.
+
+\bibitem{AD94}
+R.~Alur, D.~Dill, {A Theory of Timed Automata}, Theoretical Computer Science
+  (1994) 183--235.
+
+\bibitem{HZ97}
+M.~R. Hansen, C.~Zhou, Duration calculus: Logical foundations, Formal Aspects
+  of Computing 9 (1997) 283--330.
+
+\bibitem{zmp92}
+Z.~Chaochen, H.~M. R., S.~P, {Decidability and Undecidability Results in
+  Duration Calculus}, in: {Proc. of the 10th Annual Symposium on {\em
+  Theoretical Aspects of Computer Science (STACS 93)}}, no. 665 in LNCS,
+  Springer Verlag, 1993.
+
+\end{thebibliography}

@@ -1,0 +1,157 @@
+\section{Introduction}%1
+
+% In 1992, Chaochen Zhou, Hoare C.A.R and Anders Ravn introduced Duration
+% Calculus \cite{ZHR92} as a logic for reasoning about real-time
+% systems. The calculus has attracted a great deal of attention, and was
+% then developed further in many other works because of its rich
+% meanings. Many of those works have been summarized in the monograph
+% \cite{zccmh04}. For specifying the dependability of real-time systems,
+% a kind of probabilistic extension of Duration Calculus has been
+% introduced in \cite{lzmzcc94,DBLP:journals/fac/HungC99}. No rigorous syntax has been
+% introduced in these papers, and the authors just focused on the
+% development of techniques for reasoning instead of the ones for
+% checking. A version with a proof system of Probabilistic Duration Calculus with infinite interval was then %
+
+Continual learning [40], also referred to as lifelong or incremental learning, is a learning process in which a model keeps learning from incoming data while retaining previously acquired knowledge. Unlike traditional training procedures that rely on a single fixed dataset, continual learning consists of multiple training stages, each typically followed by evaluation or deployment. This process is important for building models that can adapt to evolving environments and maintain learning capability over extended periods.
+%
+\newpage\noindent 
+% developed by Dimitar Guelev~\cite{DBLP:journals/lmcs/Guelev07}, and in \cite{DBLP:journals/entcs/GuelevH10} we have shown that the
+% calculus is useful for reasoning about QoS contracts in
+% component-based real-time systems.
+
+Large Language Models (LLMs) [47] are advanced artificial intelligence systems designed to process and generate human language. These models are trained on large-scale texts to capture linguistic structures, grammatical rules, factual information, and basic reasoning capabilities. Popular examples include ChatGPT by OpenAI [27], Gemini by Google [5], and DeepSeek-R1 by DeepSeek [13], which are capable of performing complex language tasks such as translation, summarization, and question answering. The main advantage of LLMs is their ability to generalize across a wide range of topics and produce appropriate outputs. However, the development and deployment of LLMs require lots of computational resources and careful system design to maintain accuracy, efficiency, and responsible usage. As LLMs continue to evolve, they are becoming increasingly important in research, education, and real-world applications related to natural language understanding and human-computer interaction.
+
+Fine-tuning [46] is a technique used to enhance a pre-trained model by continuing its training on a smaller and more task-specific dataset. Rather than learning from the beginning, the model leverages existing knowledge and updates its parameters to better suit a particular task or domain. This approach reduces training cost and data requirements while improving performance on specialized applications. For large language models, fine-tuning enables the adaptation of general language capabilities to specific objectives, such as text classification, information extraction, or conversational tasks. By training on data aligned with the intended application, the model can generate outputs that are more accurate and relevant to the target domain. Fine-tuning therefore serves as a crucial step in transforming general-purpose language models into efficient and practical systems for real-world tasks.
+
+Common fine-tuning strategies for large language models include full fine-tuning, where all model parameters are updated, and Parameter-Efficient Fine-Tuning (PEFT) methods [15], which modify only specific components of the model. Representative PEFT approaches include Adapter Tuning [15], which introduces small trainable layers within transformer blocks; Low-Rank Adaptation (LoRA) [16], which applies low-rank matrices to parameter updates; and Prefix or Prompt Tuning [20], which learns additional tokens or embeddings to influence model behavior without altering the core parameters. These techniques significantly lower computational and storage requirements while maintaining most of the model’s original knowledge.
+
+Recent studies have increasingly focused on Vietnamese large language models and fine-tuning methods to improve performance on Vietnamese language tasks. Truong et al. [37] evaluated several Vietnamese and multilingual LLMs by fine-tuning them on Vietnamese high school essays and Vietnamese Wikipedia data, followed by assessment across ten tasks using 31 evaluation metrics. In parallel, Doan et al. [10] fine-tuned Vietnamese and multilingual LLMs with both general and medical Vietnamese knowledge. Research on continual learning within Vietnamese domains has also begun to appear. Nguyen et al. [23] applied knowledge distillation to Vietnamese biomedical named entity recognition, while Tran et al. [36] explored incremental learning for Vietnamese medical plant image classification.
+
+Despite these contributions, systematic studies on continual learning for Vietnamese LLMs remain limited. Although evaluation efforts exist, the lack of standardized metrics and evaluation protocols can result in inconsistent or unclear conclusions. In addition, the effects of different fine-tuning strategies and task ordering on continual learning performance in Vietnamese LLMs have not been thoroughly examined.
+
+The main contributions of this work can be summarized as follows:
+\begin{itemize}
+    \item We perform fine-tuning on two Vietnamese-specific pre-trained large language models using seven Vietnamese multiple-choice examination datasets, each corresponding to a distinct academic subject.
+
+    \item The fine-tuning process incorporates model quantization, three LoRA-based fine-tuning strategies, and three different task sequences to analyze their impact on model performance.
+
+    \item The models are systematically evaluated at approximately 126 training checkpoints using an existing evaluation framework that standardizes multiple-choice test completion, ensuring fair and consistent assessment.
+
+    \item Model performance is analyzed using established continual learning metrics, including accuracy and incremental accuracy for overall performance, backward transfer to measure knowledge retention from previous tasks, and forward transfer to evaluate learning on new and unseen tasks.
+\end{itemize}
+
+The findings of this study contribute to the development of robust and scalable continual learning methods for large language models, enabling their use in dynamic real-world scenarios. Insights obtained from domain analysis, task order evaluation, and comparison of LoRA strategies provide guidance for designing LLMs that can learn incrementally, retain knowledge effectively, and operate efficiently across diverse tasks and domains. This work aims to bridge the gap between static language models and adaptive lifelong learning systems required for future artificial intelligence applications.
+
+
+% Namely, we show that we can find a finite set of
+% adversaries that include a worst case adversary
+% corresponding to the formula. Hence, we can use the technique to compute the
+% probability of the satisfaction of all adversaries in the set, and
+% then the probability of the satisfaction for a worst case adversary.
+% This technique works well for a class of PDC formulas and
+% probabilistic duration automata.
+
+\section{Related works}%2
+\label{PTAPTS}
+
+Van de Ven et al.[38] identify three major continual learning scenarios, each addressing different challenges related to how models acquire and retain knowledge over time:
+\begin{enumerate}
+    \item Task-incremental learning, where models are exposed to a sequence of tasks over time.
+    \item Class-incremental learning, where new classes or objects are introduced sequentially during training.
+    \item Domain-incremental learning, where the input context or data distribution gradually changes over time.
+\end{enumerate}
+
+These scenarios define the primary types of continual learning, distinguished by the manner in which training data evolves.
+
+\subsection{Task-Incremental Learning}
+Task-incremental learning (TIL) [38] refers to a continual learning setting which a model is trained on a sequence of distinct tasks. In this scenario, the task identity is always known to the model, including during the inference stage. Task information can be provided explicitly through task labels or inferred through clearly distinguishable task definitions. 
+
+In TIL, task-specific components can be used, such as separate output layers for each task or even independent models for different tasks. When each task is handled by a dedicated network, catastrophic forgetting is largely avoided. However, the primary challenge in TIL lies not only in preserving performance on previous tasks, but also in effectively sharing knowledge across tasks. Knowledge transfer between tasks can improve learning efficiency, reduce computational cost, and enhance performance on related tasks.
+
+In natural language processing, typical examples of TIL include training models on a sequence of tasks such as sentiment analysis, machine translation, and question answering, where each task is well defined and the model is aware of the active task during inference.
+
+\subsection{Class-Incremental Learning}
+Class-incremental learning (CIL) [38] describes a continual learning setting in which a model progressively learns to recognize an increasing number of classes over time. Rather than learning independent tasks, the model is required to distinguish among all classes encountered so far, even when they are introduced at different training stages. Training is typically organized into a sequence of tasks, each containing a subset of classes. To perform well, the model must correctly identify classes within each task and also differentiate between classes learned in earlier and later stages.
+
+An example is provided by Wang et al [41], where a language model for named entity recognition is initially trained to identify entity types such as \textit{person}. Under a class-incremental learning setting, the model is later extended to recognize additional entity types, including \textit{location} and \textit{time}, while preserving knowledge of previously learned categories.
+
+In contrast to task-incremental learning, where classification is restricted to a specific task, CIL requires correct prediction across all observed classes. Moreover, unlike TIL, CIL does not rely on explicit task labels during inference, as the model must implicitly infer task context when distinguishing between old and newly introduced classes.
+
+
+\subsection{Domain-Incremental Learning}
+Domain-incremental learning (DIL) [38] refers to a continual learning setting in which a model is trained on a sequence of tasks that share the same output space, while the input context or data distribution changes over time. In contrast to task-incremental and class-incremental learning, the model is not provided with task or domain identifiers during inference. This limitation is less critical in DIL because the set of possible output classes remains unchanged across all training stages. Although task-specific components may be applied when domain information is available, such approaches are not always practical. Preventing catastrophic forgetting in DIL is particularly challenging, as the model cannot rely on explicit task labels to manage previously learned knowledge.
+
+Typical examples of DIL include object recognition under varying lighting conditions or autonomous driving across different weather environments.
+
+Distinguishing between class-incremental learning and domain-incremental learning can be challenging, as both settings involve sequentially arriving data, often organized into stages or batches with different distributions. A key criterion for differentiation is whether the class set changes across stages. If the same classes are present throughout all stages and only the input distribution varies, the setting is categorized as DIL. In contrast, if new classes are introduced over time and the model must recognize them while retaining knowledge of previously learned classes, the problem is considered class-incremental learning. Another distinguishing factor is that CIL requires the model to implicitly infer task or class identity during inference.
+
+
+\section{Methods}
+This section describes the methodology adopted to investigate domain-incremental learning in large language models. It outlines the model preparation process, the organization of domains, and the multi-stage training procedure. The primary objective is to examine how different domain sequences and fine-tuning strategies affect model performance as new domains are introduced over time. Through this analysis, we aim to evaluate the model’s ability to retain previously learned knowledge, adapt to new information, and mitigate performance degradation.
+
+\begin{figure*}[b]
+    \centering
+    \includegraphics[width=\textwidth]{Chapter3/3.0_abstract.drawio.png}
+    \caption{The pipeline of our continual learning experiment}
+    \label{fig:pipeline}
+\end{figure*}
+
+To provide an overview of the models, methods, and tasks involved in the continual learning experiments, the complete training and evaluation pipeline is illustrated in Fig.~\ref{fig:pipeline}.
+
+The fine-tuning and evaluation procedure in this study consists of three main stages:
+
+\begin{enumerate}
+    \item First, we analyze the datasets to compute domain similarity scores, which reflect how closely related the domains are. Based on these similarity measurements, multiple domain orders are constructed for the experiments, each representing a different degree of domain shift.
+
+    \item Second, the model is fine-tuned under the domain-incremental learning (DIL) setting, where training is performed sequentially on one domain at a time. Model quantization is applied to reduce memory consumption and improve training efficiency while largely preserving performance. In addition, several LoRA-based fine-tuning strategies are employed to compare their ability to acquire new domain knowledge while retaining information learned from previous domains.
+
+    \item Finally, the model is evaluated after each training stage. The evaluation results are analyzed to examine the effects of domain similarity, task ordering, and fine-tuning strategy on continual learning performance. This analysis provides insights into how domain-incremental learning supports both adaptability and stability of large language models across multiple knowledge domains.
+\end{enumerate}
+
+\subsection{Problem Overview}
+Let the complete dataset be denoted as
+\[
+\mathcal{D} = \{ \mathcal{D}_1, \mathcal{D}_2, \ldots, \mathcal{D}_n \},
+\]
+where each subset \(\mathcal{D}_i\) represents a distinct domain used in the continual learning setting. Each domain consists of a collection of training samples, defined as
+\[
+\mathcal{D}_i = \{ x_1^{(i)}, x_2^{(i)}, \ldots, x_j^{(i)} \},
+\]
+where \(x_j^{(i)}\) denotes the \(j\)-th sample drawn from domain \(\mathcal{D}_i\). These samples may include sentences, question--answer pairs, or other task-relevant data instances.
+
+A domain order is specified by a permutation
+\[
+\pi = [\, \mathcal{D}_{\pi(1)}, \mathcal{D}_{\pi(2)}, \ldots, \mathcal{D}_{\pi(n)} \,],
+\]
+which determines the sequence in which domains are presented to the continual learning model. At each training step \(t\), the model is exposed to the domain \(\mathcal{D}_{\pi(t)}\), ensuring sequential training across all domains.
+
+Let \(W_t\) represent the model parameters after training at step \(t\). Following the domain order \(\pi\), the model is trained incrementally. At each step, the model learns from the current domain \(\mathcal{D}_{\pi(t)}\) and updates its parameters from \(W_{t-1}\) to \(W_t\). This sequential training process enables the model to adapt to new domains while retaining knowledge acquired from earlier training stages.
+
+
+\subsection{Domain Similarity}
+
+\subsection{Domain Sampling Strategy}
+
+\subsection{Low-rank Adaptation}
+
+
+
+\section{Experiments}
+
+
+
+
+\section{Conclusion}%5
+We have 
+
+% \paragraph{Acknowledgement} We are grateful to anonymous reviewers for their helpful comments and suggestions.
+% For our future work, we will look for some special cases of the
+% problem which are simpler and still useful for which our technique can
+% work well, and then implement it as a tool to assist checking the
+% dependability for embedded systems.
+\balance
+\bibliographystyle{elsarticle-num}
+\bibliography{/home/hungdv/papers/dvh,/home/hungdv/papers/dblpdvh}
+
+
+\end{document}
